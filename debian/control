@@ -1,0 +1,27 @@
+Source: debian-loong64-non-official-archive-keyring
+Section: misc
+Priority: optional
+Maintainer: Miao Wang <shankerwangmiao@gmail.com>
+Build-Depends: debhelper-compat (= 13), gnupg
+Rules-Requires-Root: no
+Standards-Version: 4.7.2
+Vcs-Git: https://salsa.debian.org/shankerwangmiao/debian-loong64-non-official-archive-keyring.git
+Vcs-Browser: https://salsa.debian.org/shankerwangmiao/debian-loong64-non-official-archive-keyring
+
+Package: debian-loong64-non-official-archive-keyring
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: OpenPGP archive certificates of the debian-loong64-non-official archive
+ The debian-loong64-non-official archive digitally signs its Release
+ files. This package contains the archive certificates used for that.
+
+Package: debian-loong64-non-official-archive-keyring-udeb
+Package-Type: udeb
+Section: debian-installer
+Architecture: all
+Recommends: gpgv-udeb
+Description: OpenPGP archive certificates of the debian-loong64-non-official archive
+ The debian-loong64-non-official archive digitally signs its Release
+ files. This package contains the archive certificates used for that, in
+ a minimal form for use in the installer.

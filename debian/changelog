@@ -1,0 +1,5 @@
+debian-loong64-non-official-archive-keyring (2025.12.22~pre1) trixie; urgency=medium
+ 
+  * Initial release based on the debian-ports-archive-keyring package.
+
+ -- Miao Wang <shankerwangmiao@gmail.com>  Mon, 22 Dec 2025 16:06:30 +0800

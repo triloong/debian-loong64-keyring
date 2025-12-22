@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+
+GPG_OPTIONS:=--no-options --no-default-keyring --no-auto-check-trustdb
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p $(CURDIR)/build
+
+	# Build keyrings
+	mkdir -p $(CURDIR)/build/keyrings
+	gpg $(GPG_OPTIONS) --no-keyring --import-options import-export --import $(CURDIR)/active-keys/* > $(CURDIR)/build/keyrings/debian-loong64-non-official-archive-keyring.pgp
+	if ls $(CURDIR)/removed-keys/* >/dev/null 2>&1; then \
+		gpg $(GPG_OPTIONS) --no-keyring --import-options import-export --import $(CURDIR)/removed-keys/*; \
+	else \
+		: ; \
+	fi > $(CURDIR)/build/keyrings/debian-loong64-non-official-archive-keyring-removed.pgp
+
+	# Build fragment files
+	mkdir -p $(CURDIR)/build/trusted.gpg.d
+	set -e ; \
+	for k in `ls $(CURDIR)/active-keys` ; do \
+	    gpg $(GPG_OPTIONS) --armor --no-keyring --import-options import-export --import $(CURDIR)/active-keys/$$k > $(CURDIR)/build/trusted.gpg.d/$${k%.key}.asc ; \
+	done
+
+override_dh_auto_clean:
+	rm -fr $(CURDIR)/build

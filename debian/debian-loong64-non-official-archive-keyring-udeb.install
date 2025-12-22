@@ -1,0 +1,2 @@
+build/keyrings/debian-loong64-non-official-archive-keyring.pgp		usr/share/keyrings
+debian-installer-startup.d/S40debian-loong64		usr/lib/debian-installer-startup.d

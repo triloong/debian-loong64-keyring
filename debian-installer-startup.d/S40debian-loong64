@@ -1,0 +1,20 @@
+#!/bin/sh
+
+set -e
+
+. /usr/share/debconf/confmodule
+
+# # override the default keyring
+ln -s debian-loong64-non-official-archive-keyring.pgp /usr/share/keyrings/archive.pgp
+ln -s debian-loong64-non-official-archive-keyring.pgp /usr/share/keyrings/archive.gpg
+
+# Force installation of debian-ports-archive-keyring
+if ! db_get "base-installer/includes" ; then
+    db_register debian-installer/dummy "base-installer/includes"
+    INCLUDES="debian-loong64-non-official-archive-keyring"
+else
+    INCLUDES="$RET debian-loong64-non-official-archive-keyring"
+fi
+db_set base-installer/includes "$INCLUDES"
+
+exit 0

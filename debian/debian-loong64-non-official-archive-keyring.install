@@ -1,0 +1,2 @@
+build/trusted.gpg.d/*asc	etc/apt/trusted.gpg.d
+build/keyrings/*pgp		usr/share/keyrings
