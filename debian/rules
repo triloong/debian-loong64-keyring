@@ -14,7 +14,7 @@ override_dh_auto_build:
 	if ls $(CURDIR)/removed-keys/* >/dev/null 2>&1; then \
 		gpg $(GPG_OPTIONS) --no-keyring --import-options import-export --import $(CURDIR)/removed-keys/*; \
 	else \
-		: ; \
+		printf '\312\003PGP' ; \
 	fi > $(CURDIR)/build/keyrings/debian-loong64-non-official-archive-keyring-removed.pgp
 
 	# Build fragment files
