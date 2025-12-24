@@ -26,4 +26,5 @@ for protocol in http https ftp; do
     override_debconf "mirror/$protocol/directory" "/debian-loong64/"
 done
 
+override_debconf "mirror/country" "manual" true
 override_debconf "apt-setup/security_host" "deb.internal.apernet.io"
