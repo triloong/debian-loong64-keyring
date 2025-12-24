@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+# Fix the path to the security mirror for loong64 architecture
+sed -i 's/debian-security/debian-loong64-security/g' /usr/lib/apt-setup/generators/91security

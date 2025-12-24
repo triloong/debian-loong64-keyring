@@ -1,2 +1,5 @@
 build/keyrings/debian-loong64-non-official-archive-keyring.pgp		usr/share/keyrings
 debian-installer-startup.d/S40debian-loong64		usr/lib/debian-installer-startup.d
+debian-installer-startup.d/S300debian-loong64		usr/lib/debian-installer-startup.d
+apt-setup-generators/02fix-security		usr/lib/apt-setup/generators
+base-installer.d/20debian-loong64		usr/lib/base-installer.d
