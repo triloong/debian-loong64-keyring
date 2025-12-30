@@ -1,3 +1,9 @@
+debian-loong64-non-official-archive-keyring (2025.12.22) trixie; urgency=medium
+
+  * Change the mirror hostname to loong13.debian.net.
+
+ -- Miao Wang <shankerwangmiao@gmail.com>  Wed, 31 Dec 2025 03:04:16 +0800
+
 debian-loong64-non-official-archive-keyring (2025.12.22~pre4) trixie; urgency=medium
 
   * Add some installer scripts to fix loong64 mirror issues.
